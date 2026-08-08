@@ -1,0 +1,33 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: macos-14
+    env:
+      # GitHub-hosted macOS runners (even macos-14, which is Apple Silicon)
+      # don't reliably expose a real GPU to the VM for Metal compute. Rather
+      # than let GPU-dependent tests flake or silently no-op, we force the
+      # skip path explicitly so it's an intentional, documented decision --
+      # see README "Limitations & Roadmap". CPU-reference correctness tests
+      # (the layer that matters most) always run here regardless.
+      TENSORTRACE_NO_GPU: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: swift version
+        run: swift --version
+
+      - name: build
+        run: swift build --verbose
+
+      - name: unit + integration tests (CPU-only path, GPU tests skip)
+        run: swift test --verbose
+
+      - name: end-to-end pipeline (build + verify + bench, GPU steps skip)
+        run: ./scripts/e2e.sh
