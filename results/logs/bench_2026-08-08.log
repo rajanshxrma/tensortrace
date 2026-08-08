@@ -1,0 +1,58 @@
+warning: 'tensortrace': Source files for target TensorTraceKitTests should be located under 'Tests/TensorTraceKitTests', 'Tests', or a custom sources path can be set with the 'path' property in Package.swift
+warning: 'tensortrace': Source files for target TensorTraceKitTests should be located under 'Tests/TensorTraceKitTests', 'Tests', or a custom sources path can be set with the 'path' property in Package.swift
+Building for production...
+[Planning deferred tasks]
+[4 / 11] TensorTraceKit
+[14 / 66]
+[16 / 66]
+[18 / 66]
+[23 / 66]
+[25 / 66]
+[29 / 66]
+[31 / 66]
+[34 / 66]
+[37 / 66]
+[39 / 66]
+[40 / 66]
+[42 / 66]
+[48 / 66]
+[49 / 66]
+[53 / 66]
+[54 / 66]
+[56 / 66]
+[58 / 66]
+[59 / 66]
+/Users/rajansharma/Developer/tensortrace/Sources/TensorTraceKit/MetalContext.swift:64:53: [1;33mwarning: [1;39mforming 'UnsafeRawPointer' to a variable of type '[T]'; this is likely incorrect because 'T' may contain an object reference.[0;0m
+ [0;36m62 |[0;0m     public func makeBuffer<T>(_ values: [T], options: MTLResourceOptions = .storageModeShared) -> MTLBuffer {
+ [0;36m63 |[0;0m         let size = values.count * MemoryLayout<T>.stride
+ [0;36m64 |[0;0m         guard let buffer = device.makeBuffer(bytes: values, length: max(size, 1), options: options) else {
+    [0;36m|[0;0m                                                     `- [1;33mwarning: [1;39mforming 'UnsafeRawPointer' to a variable of type '[T]'; this is likely incorrect because 'T' may contain an object reference.[0;0m
+ [0;36m65 |[0;0m             fatalError("failed to allocate MTLBuffer of \(size) bytes")
+ [0;36m66 |[0;0m         }
+
+/Users/rajansharma/Developer/tensortrace/Sources/TensorTraceKit/MetalContext.swift:80:53: [1;33mwarning: [1;39mforming 'UnsafeRawPointer' to a variable of type 'T'; this is likely incorrect because 'T' may contain an object reference.[0;0m
+ [0;36m78 |[0;0m     public func makeScalarBuffer<T>(_ value: T) -> MTLBuffer {
+ [0;36m79 |[0;0m         var v = value
+ [0;36m80 |[0;0m         guard let buffer = device.makeBuffer(bytes: &v, length: MemoryLayout<T>.stride, options: .storageModeShared) else {
+    [0;36m|[0;0m                                                     `- [1;33mwarning: [1;39mforming 'UnsafeRawPointer' to a variable of type 'T'; this is likely incorrect because 'T' may contain an object reference.[0;0m
+ [0;36m81 |[0;0m             fatalError("failed to allocate scalar MTLBuffer")
+ [0;36m82 |[0;0m         }
+[60 / 66] TensorTraceKit
+/Users/rajansharma/Developer/tensortrace/Package.swift: TensorTraceKit: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[66 / 69] tensortrace-product
+[67 / 70] tensortrace-product
+/Users/rajansharma/Developer/tensortrace/Package.swift: tensortrace-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+/Users/rajansharma/Developer/tensortrace/Package.swift: tensortrace-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[69 / 70] tensortrace-product
+[70 / 70] tensortrace-product
+Build complete! (23.97 sec)
+device: Apple M1
+matmul 256x256 * 256x256 ...
+matmul 512x512 * 512x512 ...
+matmul 1024x1024 * 1024x1024 ...
+matmul tile-size sweep on 1024x1024*1024x1024 ...
+softmax 512x512 ...
+softmax 2048x2048 ...
+softmax 4096x4096 ...
+elementwise roofline sweep on 16777216 elements ...
+wrote results/report.json

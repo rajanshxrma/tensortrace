@@ -1,0 +1,235 @@
+{
+  "elementwiseRoofline" : {
+    "computeSweep" : [
+      {
+        "medianMs" : 2.997000003233552,
+        "msPerRepeatDelta" : 0,
+        "repeatCount" : 0
+      },
+      {
+        "medianMs" : 2.9843333322787657,
+        "msPerRepeatDelta" : -0.012666670954786241,
+        "repeatCount" : 1
+      },
+      {
+        "medianMs" : 3.3831249966169707,
+        "msPerRepeatDelta" : 0.38612499338341877,
+        "repeatCount" : 4
+      },
+      {
+        "medianMs" : 11.933750000025611,
+        "msPerRepeatDelta" : 8.93674999679206,
+        "repeatCount" : 16
+      },
+      {
+        "medianMs" : 31.690708332462236,
+        "msPerRepeatDelta" : 28.693708329228684,
+        "repeatCount" : 64
+      },
+      {
+        "medianMs" : 124.19962499552639,
+        "msPerRepeatDelta" : 121.20262499229284,
+        "repeatCount" : 256
+      },
+      {
+        "medianMs" : 489.71633333712816,
+        "msPerRepeatDelta" : 486.7193333338946,
+        "repeatCount" : 1024
+      }
+    ],
+    "elementCount" : 16777216,
+    "finding" : "runtime stayed within 15% of the REPEAT=0 baseline (2.997 ms) up to REPEAT=16, then grew with REPEAT — that crossover is the empirical memory-bound to compute-bound boundary for this kernel\/data size on this GPU. At REPEAT=1024 median time was 489.716 ms.",
+    "memoryBoundGBs" : 44.95360474500825,
+    "memoryBoundMs" : {
+      "iterations" : 15,
+      "meanMs" : 4.514663888160915,
+      "medianMs" : 4.4785416685044765,
+      "minMs" : 4.058499995153397
+    }
+  },
+  "matmul" : [
+    {
+      "correctness" : {
+        "maxAbsDiff" : 5.722046e-06,
+        "maxRelDiff" : 0.104134046,
+        "passed" : true
+      },
+      "k" : 256,
+      "m" : 256,
+      "n" : 256,
+      "naiveGflops" : 100.31220314968239,
+      "naiveMs" : {
+        "iterations" : 15,
+        "meanMs" : 0.3345083328895271,
+        "medianMs" : 0.3345000004628673,
+        "minMs" : 0.32774999999674037
+      },
+      "speedup" : 1.5172935002395909,
+      "tileSize" : 16,
+      "tiledGflops" : 152.2030538337265,
+      "tiledMs" : {
+        "iterations" : 15,
+        "meanMs" : 0.22063888900447637,
+        "medianMs" : 0.2204583361162804,
+        "minMs" : 0.21987500076647848
+      }
+    },
+    {
+      "correctness" : {
+        "maxAbsDiff" : 1.1444092e-05,
+        "maxRelDiff" : 0.00677374,
+        "passed" : true
+      },
+      "k" : 512,
+      "m" : 512,
+      "n" : 512,
+      "naiveGflops" : 104.883206413253,
+      "naiveMs" : {
+        "iterations" : 15,
+        "meanMs" : 2.4705749989758865,
+        "medianMs" : 2.5593749960535206,
+        "minMs" : 2.138041665602941
+      },
+      "speedup" : 1.5191423027319462,
+      "tileSize" : 16,
+      "tiledGflops" : 159.3325157085392,
+      "tiledMs" : {
+        "iterations" : 15,
+        "meanMs" : 1.6339694445681137,
+        "medianMs" : 1.6847500010044314,
+        "minMs" : 1.4254583365982398
+      }
+    },
+    {
+      "correctness" : {
+        "maxAbsDiff" : 1.9073486e-05,
+        "maxRelDiff" : 0.13915285,
+        "passed" : true
+      },
+      "k" : 1024,
+      "m" : 1024,
+      "n" : 1024,
+      "naiveGflops" : 184.5809205102098,
+      "naiveMs" : {
+        "iterations" : 15,
+        "meanMs" : 11.697861110830369,
+        "medianMs" : 11.63437500508735,
+        "minMs" : 11.48470833140891
+      },
+      "speedup" : 1.5295474227491404,
+      "tileSize" : 16,
+      "tiledGflops" : 282.3252712550554,
+      "tiledMs" : {
+        "iterations" : 15,
+        "meanMs" : 7.604522222148565,
+        "medianMs" : 7.606416664202698,
+        "minMs" : 7.587374995637219
+      }
+    }
+  ],
+  "matmulTileSweep" : {
+    "entries" : [
+      {
+        "gflops" : 18.698756727614075,
+        "medianMs" : 114.84633333020611,
+        "tileSize" : 4
+      },
+      {
+        "gflops" : 125.08156223510434,
+        "medianMs" : 17.16866666538408,
+        "tileSize" : 8
+      },
+      {
+        "gflops" : 151.3124933078302,
+        "medianMs" : 14.192375005222857,
+        "tileSize" : 16
+      },
+      {
+        "gflops" : 295.0937994361324,
+        "medianMs" : 7.277291668287944,
+        "tileSize" : 32
+      }
+    ],
+    "finding" : "throughput increased monotonically with tile size across every size tested (4x4=19GFLOPS, 8x8=125GFLOPS, 16x16=151GFLOPS, 32x32=295GFLOPS), best at 32x32. we did not test tiles larger than 32x32 because that is 1024 threads, the hardware maximum threads-per-threadgroup on Apple GPUs -- so we could not confirm whether throughput would keep climbing or turn over past this point. no non-monotonic sensitivity was found in the range we could test.",
+    "k" : 1024,
+    "m" : 1024,
+    "n" : 1024
+  },
+  "meta" : {
+    "device" : "Apple M1",
+    "generatedAt" : "2026-08-08T13:37:51Z",
+    "os" : "Version 27.0 (Build 26A5388g)",
+    "toolVersion" : "0.1.0"
+  },
+  "softmax" : [
+    {
+      "blockSize" : 256,
+      "cols" : 512,
+      "correctness" : {
+        "maxAbsDiff" : 5.122274e-09,
+        "maxRelDiff" : 1.2830251e-06,
+        "passed" : true
+      },
+      "naiveMs" : {
+        "iterations" : 15,
+        "meanMs" : 0.19238055635166043,
+        "medianMs" : 0.19062499632127583,
+        "minMs" : 0.18554167036199942
+      },
+      "parallelMs" : {
+        "iterations" : 15,
+        "meanMs" : 0.037166666879784316,
+        "medianMs" : 0.033166666980832815,
+        "minMs" : 0.032250005460809916
+      },
+      "rows" : 512,
+      "speedup" : 5.747487271827434
+    },
+    {
+      "blockSize" : 256,
+      "cols" : 2048,
+      "correctness" : {
+        "maxAbsDiff" : 2.561137e-09,
+        "maxRelDiff" : 2.4051205e-06,
+        "passed" : true
+      },
+      "naiveMs" : {
+        "iterations" : 15,
+        "meanMs" : 3.033300000242889,
+        "medianMs" : 3.67174999701092,
+        "minMs" : 2.104375002090819
+      },
+      "parallelMs" : {
+        "iterations" : 15,
+        "meanMs" : 0.802944444391566,
+        "medianMs" : 0.7994583284016699,
+        "minMs" : 0.7026666644378565
+      },
+      "rows" : 2048,
+      "speedup" : 4.592797231034826
+    },
+    {
+      "blockSize" : 256,
+      "cols" : 4096,
+      "correctness" : {
+        "maxAbsDiff" : 1.9790605e-09,
+        "maxRelDiff" : 3.6526778e-06,
+        "passed" : true
+      },
+      "naiveMs" : {
+        "iterations" : 15,
+        "meanMs" : 14.156069445501393,
+        "medianMs" : 13.93179166916525,
+        "minMs" : 11.71312500082422
+      },
+      "parallelMs" : {
+        "iterations" : 15,
+        "meanMs" : 3.9596083346017017,
+        "medianMs" : 3.236583332181908,
+        "minMs" : 2.6852083319681697
+      },
+      "rows" : 4096,
+      "speedup" : 4.304474885796709
+    }
+  ]
+}
